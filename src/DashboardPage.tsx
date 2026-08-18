@@ -5,6 +5,8 @@ import {
 } from 'recharts'
 import { Users, TrendingUp, Activity, Award, Package, UserPlus, RefreshCw } from 'lucide-react'
 
+import api from './api'
+
 type DashboardMetrics = {
   role: string
   // Customer fields
@@ -71,9 +73,10 @@ export default function DashboardPage({ user }: { user: { name: string; role: st
   const load = async () => {
     setLoading(true)
     try {
-      const r = await fetch('http://localhost:5000/api/dashboard/metrics', { headers: h })
-      const d = await r.json()
-      setMetrics(d)
+      const res = await api.get('/api/dashboard/metrics')
+      setMetrics(res.data)
+    } catch {
+      setMetrics(null)
     } finally {
       setLoading(false)
     }
